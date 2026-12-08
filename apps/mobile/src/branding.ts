@@ -29,3 +29,27 @@ export function emailFieldLabel(): string {
 export function passwordFieldLabel(): string {
   return "Password";
 }
+
+export function intelligenceModeSectionLabel(): string {
+  return "Intelligence";
+}
+
+export function localMemoryLabel(): string {
+  return "Local memory";
+}
+
+export function askBeforeToolUseLabel(): string {
+  return "Ask before tool use";
+}
+
+export function cloudInferenceConsentLabel(): string {
+  return "Cloud inference";
+}
+
+export function syncEnabledLabel(): string {
+  return "Cloud sync";
+}
+
+export function guestCloudLockedHint(): string {
+  return "Sign in to change cloud settings";
+}

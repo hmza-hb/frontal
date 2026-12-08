@@ -3,10 +3,14 @@ import {
   continueAsGuestLabel,
   continueWithEmailLabel,
   continueWithGoogleLabel,
+  askBeforeToolUseLabel,
+  cloudInferenceConsentLabel,
   emailFieldLabel,
+  localMemoryLabel,
   passwordFieldLabel,
   productName,
   settingsDestinationTitle,
+  syncEnabledLabel,
 } from "./branding";
 
 test("names the product", () => {
@@ -24,4 +28,11 @@ test("names auth actions", () => {
   expect(continueAsGuestLabel()).toBe("Continue as guest");
   expect(emailFieldLabel()).toBe("Email");
   expect(passwordFieldLabel()).toBe("Password");
+});
+
+test("names settings controls", () => {
+  expect(localMemoryLabel()).toBe("Local memory");
+  expect(askBeforeToolUseLabel()).toBe("Ask before tool use");
+  expect(cloudInferenceConsentLabel()).toBe("Cloud inference");
+  expect(syncEnabledLabel()).toBe("Cloud sync");
 });
