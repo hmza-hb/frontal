@@ -12,6 +12,7 @@ git add \
   "$mobile/App.tsx" \
   "$mobile/App.test.tsx" \
   "$mobile/tsconfig.json" \
+  "$mobile/jest.setup.ts" \
   "$mobile/eslint.config.js" \
   "$mobile/eslint/no-comments.js" \
   "$mobile/AGENTS.md" \

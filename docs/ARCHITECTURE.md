@@ -1,6 +1,6 @@
 # Architecture
 
-Status: target. Version 0.0.0 contains the directories below. The client shows splash, then Google, email, or guest, then a settings destination.
+Status: target. Version 0.0.0 contains the directories below. The client shows splash, auth, then a settings screen with persisted preferences on device.
 
 ## Repository
 
@@ -50,7 +50,7 @@ Model, memory, and storage are ports. Local memory is the default adapter. Histe
 
 ## Client launch
 
-The Expo root keeps a launch enum: splash, auth, settings. Native splash stays up while JavaScript loads. The JS splash holds for 800ms, restores a session, then shows auth or settings. Guest never calls Supabase. Google and email use `AuthPort`, with a Supabase adapter when env is set. Settings has no toggles until M3. There is no router yet. See [adr/0007-launch-sequence.md](adr/0007-launch-sequence.md) and [adr/0008-auth-sessions.md](adr/0008-auth-sessions.md).
+The Expo root keeps a launch enum: splash, auth, settings. Native splash stays up while JavaScript loads. The JS splash holds for 800ms, restores a session, then shows auth or settings. Google and email use `AuthPort` when Supabase env is set. Guest never calls Supabase. Settings persist through `PreferencesPort` on AsyncStorage until SQLCipher owns settings in M4. There is no router yet. See [adr/0007-launch-sequence.md](adr/0007-launch-sequence.md), [adr/0008-auth-sessions.md](adr/0008-auth-sessions.md), and [adr/0009-settings-preferences.md](adr/0009-settings-preferences.md).
 
 ## Current process
 
@@ -59,12 +59,13 @@ flowchart TD
   native[NativeSplash] --> splash[JsSplash]
   splash --> restore[RestoreSession]
   restore --> auth[AuthScreen]
-  restore --> settings[SettingsDestination]
+  restore --> settings[SettingsScreen]
   auth --> guest[GuestLocal]
   auth --> cloud[SupabaseGoogleOrEmail]
   guest --> settings
   cloud --> settings
+  settings --> prefs[PreferencesOnDevice]
   health[GoHealth] --> probe[Operator]
 ```
 
-Guest stays on the device. Cloud sign-in is optional and does not upload threads. The health route reports that the optional API process is up.
+Guest and preference saves stay on the device. Cloud sign-in is optional and does not upload threads. The health route reports that the optional API process is up.

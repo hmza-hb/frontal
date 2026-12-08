@@ -55,8 +55,8 @@ Cloud memory and evals use the memory port. The client sends personal memory onl
 
 ## Launch
 
-Cold start shows the native splash, then the JS splash, then restores a session. No session goes to auth. A guest or signed-in session goes to settings. Guest never leaves the device. Google and email contact Supabase Auth only after the person uses those actions.
+Cold start shows the native splash, then the JS splash, then restores a session. No session goes to auth. A guest or signed-in session goes to settings. Guest never leaves the device for guest entry. Google and email contact Supabase Auth only after those actions. Setting toggles save on device only.
 
 ## Version 0.0.0
 
-`GET /v1/health` returns `{"status":"ok"}` and reads no user data. Guest continues without a network call.
+`GET /v1/health` returns `{"status":"ok"}` and reads no user data. Guest continues without a network call. Preferences round-trip through local storage only.

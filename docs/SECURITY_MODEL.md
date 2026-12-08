@@ -36,4 +36,4 @@ Histeeria receives personal data only after its own authorization. Organization 
 
 ## Version 0.0.0
 
-`GET /v1/health` returns a fixed status and accepts no body. It has no authentication because it reveals no tenant data. The launch sequence has no local database. Guest continues without a network call. Google and email send credentials to Supabase Auth only. Signing in does not upload chats.
+`GET /v1/health` returns a fixed status and accepts no body. It has no authentication because it reveals no tenant data. Preferences and guest entry stay on the device. Google and email send credentials to Supabase Auth only. Signing in does not upload chats. Cloud inference and sync toggles default off and do not enable network by themselves in this version.
