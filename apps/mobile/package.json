@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
     "@supabase/supabase-js": "^2.119.2",
     "expo": "~58.0.26",
     "expo-splash-screen": "~58.0.14",
@@ -35,7 +36,8 @@
     "export:web": "expo export --platform web"
   },
   "jest": {
-    "preset": "jest-expo"
+    "preset": "jest-expo",
+    "setupFiles": ["./jest.setup.ts"]
   },
   "private": true
 }
