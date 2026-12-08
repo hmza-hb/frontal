@@ -1,6 +1,6 @@
 # Milestones
 
-Each milestone is one issue, one branch, tests, and a pull request. A later milestone does not start inside an earlier one. M3 starts after M2 is merged.
+Each milestone is one issue, one branch, tests, and a pull request. A later milestone does not start inside an earlier one. M4 is next after M3 merges to `main`.
 
 ## M0 — Foundation
 
@@ -12,11 +12,11 @@ Launch screen, then hand off to auth. No account logic. Merged.
 
 ## M2 — Login and guest
 
-Google and email through Supabase Auth, plus a guest entry. Session restore. Both paths continue toward settings. The guest session is local only. This is the current milestone.
+Google and email through Supabase Auth, plus a guest entry. Session restore. Both paths continue toward settings. The guest session is local only.
 
 ## M3 — Settings
 
-A small screen for guest and signed-in users. Persist Auto, Best quality, or Private / Offline, local memory, permission defaults, cloud-inference consent, and sync. A guest sees the cloud controls locked. Defaults are Auto, inference consent off, and sync off. Saving a local toggle makes no network call.
+A small screen for guest and signed-in users. Persist Auto, Best quality, or Private / Offline, local memory, permission defaults, cloud-inference consent, and sync. A guest sees the cloud controls locked. Defaults are Auto, inference consent off, and sync off. Saving a local toggle makes no network call. This is the current milestone.
 
 ## M4 — Local record and chat
 

@@ -41,7 +41,7 @@ npm install --prefix e2e
 npm test --prefix e2e
 ```
 
-Playwright serves `apps/mobile/dist` and asserts splash reaches auth actions and guest reaches settings.
+Playwright serves `apps/mobile/dist` and asserts splash reaches auth, guest reaches settings, and a local settings toggle works.
 
 Set `EXPO_PUBLIC_SUPABASE_URL` and `EXPO_PUBLIC_SUPABASE_ANON_KEY` in the mobile app env to enable Google and email. Without them, guest still works. See `apps/mobile/.env.example`.
 
